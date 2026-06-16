@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "org.giftcardshop/mcp",
+  "description": "Browse the giftcardshop catalog and buy gift cards with Lightning over MCP. No account, no signup.",
+  "repository": {
+    "url": "https://github.com/i2dor/giftcardshop-mcp",
+    "source": "github"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@giftcardshop/mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "GCS_INTERNAL_SECRET",
+          "description": "64-hex HMAC secret that enables create_order (Lightning checkout). Browsing tools work without it. Requested at https://giftcardshop.org/contact.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "GCS_API_BASE",
+          "description": "Override the public API base. Defaults to https://api.giftcardshop.org.",
+          "isRequired": false,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

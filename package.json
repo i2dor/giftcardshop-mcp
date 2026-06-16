@@ -1,0 +1,40 @@
+{
+  "name": "@giftcardshop/mcp",
+  "version": "0.1.1",
+  "mcpName": "org.giftcardshop/mcp",
+  "description": "MCP server for giftcardshop.org - lets AI agents browse the catalog and buy gift cards with Lightning, no account, no signup.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "giftcardshop-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/i2dor/giftcardshop-mcp.git"
+  },
+  "homepage": "https://giftcardshop.org/agents",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --import tsx 'src/**/*.test.ts'",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.18.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
